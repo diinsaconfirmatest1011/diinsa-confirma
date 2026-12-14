@@ -1041,6 +1041,12 @@ $('#btnPause').addEventListener('click', () => {
 const savedCase = parseInt(store.get('dc-case'), 10);
 if (savedCase >= 0 && savedCase < CASES.length) S.idx = savedCase;
 if (store.get('dc-mode') === 'auto') S.mode = 'auto';
+/* enlace directo: ?caso=N (número del menú de casos) y ?modo=auto|inter */
+const qs = new URLSearchParams(location.search);
+const qCase = parseInt(qs.get('caso'), 10);
+if (qCase >= 1 && qCase <= CASES.length){ S.idx = qCase - 1; store.set('dc-case', S.idx); }
+const qMode = qs.get('modo');
+if (qMode === 'auto' || qMode === 'inter'){ S.mode = qMode; store.set('dc-mode', qMode); }
 window.__demo = { S, CASES, start, select(i, mode){ S.idx = i; if (mode) S.mode = mode; start(); } };
 start();
 })();
